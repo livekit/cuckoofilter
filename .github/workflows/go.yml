@@ -20,6 +20,9 @@ jobs:
       with:
         go-version: ${{ matrix.go }} 
 
+    - name: Generated code is up to date
+      run: go generate ./... && git diff --exit-code
+
     - name: Build
       run: go build -v ./...
 
